@@ -313,5 +313,9 @@
  "viewResult": "View result",
  "inProgress": "In progress",
  "loading": "Loading…",
- "secureScreenNote": "Screen capture is blocked during tests on supported devices. This cannot stop every capture method."
+ "secureScreenNote": "Screen capture is blocked during tests on supported devices. This cannot stop every capture method.",
+ "continueWithGoogle": "Continue with Google",
+ "useEmailInstead": "Use email code instead",
+ "googleHint": "New here? Signing in with Google creates your account.",
+ "googleFailed": "Google sign-in could not be started. Check your connection and try again."
 }

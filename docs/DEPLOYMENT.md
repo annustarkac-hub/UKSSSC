@@ -48,7 +48,17 @@ release builds disallow cleartext traffic).
 1. Create a project (choose the region closest to Uttarakhand users, e.g. Mumbai).
 2. `npx supabase link --project-ref <ref>` then `npx supabase db push` (applies `supabase/migrations`).
    **Do not** run the synthetic seed in production.
-3. Auth → Providers: enable **Email** (OTP / magic link). Set *Site URL* to the admin URL and add
+3. **Google sign-in (primary sign-up/login):**
+   - Google Cloud Console → APIs & Services → OAuth consent screen (app name, support email, privacy policy URL;
+     scopes `openid email profile` only). Publish it, otherwise only test users can sign in.
+   - Credentials → Create OAuth client ID → type **Web application** → Authorized redirect URI:
+     `https://<project-ref>.supabase.co/auth/v1/callback` (local: `http://127.0.0.1:54321/auth/v1/callback`).
+   - Supabase → Auth → Providers → Google: enable, paste Client ID + Secret.
+   - Supabase → Auth → URL Configuration → Redirect URLs: add `app.ukexamprep.student://login-callback`
+     (student app) and the admin origin (e.g. `https://admin.example.org`). If you change the Android
+     `applicationId`, change the scheme in `AndroidManifest.xml` and `lib/core/auth_service.dart` too.
+   - No SHA-1/Android client is needed: the app uses the browser OAuth flow and returns via the deep link.
+   Also enable **Email** (OTP) as a fallback for students without a Google account. Set *Site URL* to the admin URL and add
    redirect URLs for the admin origin. Consider custom SMTP (the built-in sender is rate-limited).
    Configure CAPTCHA (hCaptcha/Turnstile) for sign-ups to reduce automated abuse.
 4. Auth → JWT expiry ≤ 1 hour (suspension is enforced immediately in SQL, and refresh tokens are revoked).

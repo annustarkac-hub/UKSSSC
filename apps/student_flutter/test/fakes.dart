@@ -327,6 +327,14 @@ class FakeAuth implements AuthService {
   final _c = StreamController<String?>.broadcast();
   @override
   Stream<String?> get userIdChanges => _c.stream;
+  int googleCalls = 0;
+  bool googleFails = false;
+  @override
+  Future<void> signInWithGoogle() async {
+    googleCalls++;
+    if (googleFails) throw const ApiFailure('AUTH_ERROR', 'x');
+  }
+
   @override
   Future<void> sendEmailCode(String email) async {}
   @override

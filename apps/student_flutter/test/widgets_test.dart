@@ -9,6 +9,7 @@ import 'package:uksssc_prep/core/theme.dart';
 import 'package:uksssc_prep/data/local/pending_store.dart';
 import 'package:uksssc_prep/data/models/result.dart';
 import 'package:uksssc_prep/features/analytics/performance_screen.dart';
+import 'package:uksssc_prep/features/auth/sign_in_screen.dart';
 import 'package:uksssc_prep/features/exam/exam_screen.dart';
 import 'package:uksssc_prep/features/results/result_screen.dart';
 import 'package:uksssc_prep/features/streams/stream_selection_screen.dart';
@@ -34,6 +35,7 @@ Future<void> tapInList(WidgetTester tester, Finder f) async {
 
 Widget harness({
   required Widget home,
+  FakeAuth? auth,
   FakeExamApi? exam,
   FakeContentApi? content,
   SecureScreen? secure,
@@ -59,7 +61,7 @@ Widget harness({
     overrides: [
       examApiProvider.overrideWithValue(exam ?? FakeExamApi()),
       contentApiProvider.overrideWithValue(content ?? FakeContentApi()),
-      authServiceProvider.overrideWithValue(FakeAuth('u1')),
+      authServiceProvider.overrideWithValue(auth ?? FakeAuth('u1')),
       pendingStoreProvider.overrideWithValue(MemoryPendingStore()),
       secureScreenProvider.overrideWithValue(secure ?? const NoopSecureScreen()),
     ],
@@ -235,5 +237,23 @@ void main() {
     await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
     handle.dispose();
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('sign-in: Google is the primary button; email is a fallback; failures are shown', (tester) async {
+    final auth = FakeAuth();
+    await tester.pumpWidget(harness(home: const SignInScreen(), auth: auth));
+    await tester.pumpAndSettle();
+    expect(find.text('Google से जारी रखें'), findsOneWidget);
+    expect(find.byType(TextField), findsNothing);
+    await tester.tap(find.byKey(const Key('google-sign-in')));
+    await tester.pumpAndSettle();
+    expect(auth.googleCalls, 1);
+    auth.googleFails = true;
+    await tester.tap(find.byKey(const Key('google-sign-in')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Google साइन-इन शुरू नहीं हो सका'), findsOneWidget);
+    await tester.tap(find.text('इसके बजाय ईमेल कोड से'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
   });
 }

@@ -13,15 +13,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'UKSSSC Prep (unofficial)';
 
   @override
-  String get unofficialNotice =>
-      'Independent practice app. Not affiliated with or endorsed by UKSSSC.';
+  String get unofficialNotice => 'Independent practice app. Not affiliated with or endorsed by UKSSSC.';
 
   @override
   String get welcomeTitle => 'Prepare with verified material';
 
   @override
-  String get welcomeBody =>
-      'Mock tests and notes for the specific recruitment you are targeting. Content is shown only after source verification.';
+  String get welcomeBody => 'Mock tests and notes for the specific recruitment you are targeting. Content is shown only after source verification.';
 
   @override
   String get getStarted => 'Get started';
@@ -45,8 +43,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInFailed => 'Sign-in failed. Check the code and try again.';
 
   @override
-  String get consentText =>
-      'I have read the privacy notice. Only my name, optional district, stream choices and test activity are stored.';
+  String get consentText => 'I have read the privacy notice. Only my name, optional district, stream choices and test activity are stored.';
 
   @override
   String get privacyNotice => 'Privacy notice';
@@ -94,8 +91,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchStreams => 'Search recruitment or post';
 
   @override
-  String get noStreams =>
-      'No published exam streams yet. Streams appear after their official notification is verified.';
+  String get noStreams => 'No published exam streams yet. Streams appear after their official notification is verified.';
 
   @override
   String get patternVerified => 'Pattern verified from notification';
@@ -130,12 +126,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noResultsYet => 'No finished tests yet.';
 
   @override
-  String get noVerifiedContent =>
-      'No verified content available for this exam yet.';
+  String get noVerifiedContent => 'No verified content available for this exam yet.';
 
   @override
-  String get insufficientPool =>
-      'Not enough verified questions to build a full paper yet.';
+  String get insufficientPool => 'Not enough verified questions to build a full paper yet.';
 
   @override
   String sectionShortfall(String section, int available, int required) {
@@ -153,8 +147,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The timer is controlled by the server and keeps running if you leave the app. Answers save automatically. Leaving the app during the test is recorded. Screenshots are blocked on supported devices.';
 
   @override
-  String get estimateDisclaimer =>
-      'Practice estimate only — not an official UKSSSC exam or result.';
+  String get estimateDisclaimer => 'Practice estimate only — not an official UKSSSC exam or result.';
 
   @override
   String timeLeft(String time) {
@@ -239,8 +232,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leaveExamTitle => 'Leave the test?';
 
   @override
-  String get leaveExamBody =>
-      'The timer keeps running on the server. You can resume from Home.';
+  String get leaveExamBody => 'The timer keeps running on the server. You can resume from Home.';
 
   @override
   String get leave => 'Leave';
@@ -259,8 +251,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get multiWindowWarning =>
-      'Split-screen detected. Please use the app in full screen during the test.';
+  String get multiWindowWarning => 'Split-screen detected. Please use the app in full screen during the test.';
 
   @override
   String get checkAnswer => 'Check answer';
@@ -309,15 +300,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewAnswers => 'Review answers';
 
   @override
-  String get reviewNotReleased =>
-      'Answer review will be available after the administrator releases the final key.';
+  String get reviewNotReleased => 'Answer review will be available after the administrator releases the final key.';
 
   @override
   String get timeExpiredSubmitted => 'Time ended — submitted automatically.';
 
   @override
-  String get policySubmitted =>
-      'Submitted automatically under the test\'s integrity policy. You may appeal through support.';
+  String get policySubmitted => 'Submitted automatically under the test\'s integrity policy. You may appeal through support.';
 
   @override
   String get yourAnswer => 'Your answer';
@@ -361,8 +350,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportEvidence => 'Evidence link (optional, https)';
 
   @override
-  String get reportSent =>
-      'Thank you. A reviewer will check it; live content is not changed automatically.';
+  String get reportSent => 'Thank you. A reviewer will check it; live content is not changed automatically.';
 
   @override
   String get send => 'Send';
@@ -397,12 +385,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get repeatsNotice =>
-      'Some questions in this paper were seen before: the verified pool is small.';
+  String get repeatsNotice => 'Some questions in this paper were seen before: the verified pool is small.';
 
   @override
-  String get syntheticBanner =>
-      'SYNTHETIC TEST CONTENT — not real exam material';
+  String get syntheticBanner => 'SYNTHETIC TEST CONTENT — not real exam material';
 
   @override
   String get noNotes => 'No published notes for your exams yet.';
@@ -458,8 +444,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allNotes => 'All notes';
 
   @override
-  String get perfEmpty =>
-      'No finished mock tests yet. Complete a mock test to see your trend here.';
+  String get perfEmpty => 'No finished mock tests yet. Complete a mock test to see your trend here.';
 
   @override
   String get perfPracticeEmpty => 'No finished practice sets yet.';
@@ -525,8 +510,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteAccount => 'Delete account';
 
   @override
-  String get deleteConfirm =>
-      'This permanently deletes your profile, attempts and bookmarks. Continue?';
+  String get deleteConfirm => 'This permanently deletes your profile, attempts and bookmarks. Continue?';
 
   @override
   String get delete => 'Delete';
@@ -553,6 +537,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loading => 'Loading…';
 
   @override
-  String get secureScreenNote =>
-      'Screen capture is blocked during tests on supported devices. This cannot stop every capture method.';
+  String get secureScreenNote => 'Screen capture is blocked during tests on supported devices. This cannot stop every capture method.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get useEmailInstead => 'Use email code instead';
+
+  @override
+  String get googleHint => 'New here? Signing in with Google creates your account.';
+
+  @override
+  String get googleFailed => 'Google sign-in could not be started. Check your connection and try again.';
 }

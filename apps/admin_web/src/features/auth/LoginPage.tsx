@@ -16,7 +16,14 @@ export function LoginPage() {
     <main className="mx-auto mt-16 max-w-sm rounded-lg border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
       <h1 className="text-lg font-semibold">Admin sign in</h1>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">Access requires an admin role granted by a super admin.</p>
-      <form className="mt-4 space-y-3" onSubmit={async (e) => {
+      <Button className="mt-4 w-full" busy={busy} onClick={async () => {
+        setBusy(true); setMsg(null);
+        const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin, queryParams: { prompt: 'select_account' } } });
+        if (error) { setBusy(false); setMsg({ kind: 'error', text: 'Google sign-in could not be started.' }); }
+      }}>Continue with Google</Button>
+      <p className="mt-2 text-xs text-slate-500">Signing in does not grant admin access; a super admin must assign a role.</p>
+      <div className="my-4 border-t border-slate-200 dark:border-slate-800" />
+      <form className="space-y-3" onSubmit={async (e) => {
         e.preventDefault(); setBusy(true); setMsg(null);
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         setBusy(false);

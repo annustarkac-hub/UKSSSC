@@ -174,3 +174,15 @@ test('answer keys never appear in audit log payloads', async () => {
     assert.ok(!JSON.stringify(r).includes('correct_option_id'));
   }
 });
+
+test('Google sign-up: profile display name taken from OAuth metadata, nothing else copied', async () => {
+  const { randomUUID } = await import('node:crypto');
+  const id = randomUUID();
+  await su(`insert into auth.users(id, email, raw_user_meta_data) values ($1, $2, $3)`, [
+    id, `${id}@example.invalid`, { full_name: 'Asha Rawat', avatar_url: 'https://example.invalid/a.png', provider_id: '123' },
+  ]);
+  const p = await su(`select display_name, district from profiles where id=$1`, [id]);
+  assert.deepEqual(p.rows[0], { display_name: 'Asha Rawat', district: null });
+  const roles = await su(`select count(*)::int n from user_roles where user_id=$1`, [id]);
+  assert.equal(roles.rows[0].n, 0);
+});

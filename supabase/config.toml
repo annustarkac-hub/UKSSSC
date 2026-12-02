@@ -18,9 +18,17 @@ sql_paths = ["./seed/synthetic_dev_fixtures.sql"]
 
 [auth]
 site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:5173"]
+additional_redirect_urls = ["http://localhost:5173", "app.ukexamprep.student://login-callback"]
 enable_signup = true
 jwt_expiry = 3600
+
+# Google sign-in (primary for students). Credentials come from a Google Cloud
+# OAuth client of type "Web application"; never commit them.
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = false
 
 [auth.email]
 enable_signup = true

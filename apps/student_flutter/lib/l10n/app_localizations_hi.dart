@@ -13,15 +13,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get appTitle => 'UKSSSC तैयारी (अनौपचारिक)';
 
   @override
-  String get unofficialNotice =>
-      'स्वतंत्र अभ्यास ऐप। UKSSSC से संबद्ध या अनुमोदित नहीं।';
+  String get unofficialNotice => 'स्वतंत्र अभ्यास ऐप। UKSSSC से संबद्ध या अनुमोदित नहीं।';
 
   @override
   String get welcomeTitle => 'सत्यापित सामग्री से तैयारी करें';
 
   @override
-  String get welcomeBody =>
-      'आपकी लक्षित भर्ती के लिए मॉक टेस्ट और नोट्स। सामग्री केवल स्रोत-सत्यापन के बाद दिखाई जाती है।';
+  String get welcomeBody => 'आपकी लक्षित भर्ती के लिए मॉक टेस्ट और नोट्स। सामग्री केवल स्रोत-सत्यापन के बाद दिखाई जाती है।';
 
   @override
   String get getStarted => 'शुरू करें';
@@ -45,8 +43,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signInFailed => 'साइन-इन विफल। कोड जाँचकर पुनः प्रयास करें।';
 
   @override
-  String get consentText =>
-      'मैंने गोपनीयता सूचना पढ़ ली है। केवल मेरा नाम, वैकल्पिक ज़िला, चुनी गई परीक्षाएँ और टेस्ट गतिविधि संग्रहीत होती है।';
+  String get consentText => 'मैंने गोपनीयता सूचना पढ़ ली है। केवल मेरा नाम, वैकल्पिक ज़िला, चुनी गई परीक्षाएँ और टेस्ट गतिविधि संग्रहीत होती है।';
 
   @override
   String get privacyNotice => 'गोपनीयता सूचना';
@@ -70,8 +67,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get errorGeneric => 'कुछ गड़बड़ हो गई।';
 
   @override
-  String get networkError =>
-      'कनेक्शन नहीं है। इंटरनेट जाँचकर पुनः प्रयास करें।';
+  String get networkError => 'कनेक्शन नहीं है। इंटरनेट जाँचकर पुनः प्रयास करें।';
 
   @override
   String get navHome => 'होम';
@@ -95,8 +91,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get searchStreams => 'भर्ती या पद खोजें';
 
   @override
-  String get noStreams =>
-      'अभी कोई प्रकाशित परीक्षा नहीं। आधिकारिक अधिसूचना सत्यापित होने के बाद परीक्षाएँ दिखेंगी।';
+  String get noStreams => 'अभी कोई प्रकाशित परीक्षा नहीं। आधिकारिक अधिसूचना सत्यापित होने के बाद परीक्षाएँ दिखेंगी।';
 
   @override
   String get patternVerified => 'अधिसूचना से पैटर्न सत्यापित';
@@ -131,12 +126,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noResultsYet => 'अभी कोई पूरा टेस्ट नहीं।';
 
   @override
-  String get noVerifiedContent =>
-      'इस परीक्षा के लिए अभी कोई सत्यापित सामग्री उपलब्ध नहीं है।';
+  String get noVerifiedContent => 'इस परीक्षा के लिए अभी कोई सत्यापित सामग्री उपलब्ध नहीं है।';
 
   @override
-  String get insufficientPool =>
-      'पूरा प्रश्नपत्र बनाने के लिए अभी पर्याप्त सत्यापित प्रश्न नहीं हैं।';
+  String get insufficientPool => 'पूरा प्रश्नपत्र बनाने के लिए अभी पर्याप्त सत्यापित प्रश्न नहीं हैं।';
 
   @override
   String sectionShortfall(String section, int available, int required) {
@@ -154,8 +147,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'टाइमर सर्वर द्वारा नियंत्रित है और ऐप छोड़ने पर भी चलता रहता है। उत्तर अपने-आप सहेजे जाते हैं। टेस्ट के दौरान ऐप छोड़ना दर्ज होता है। समर्थित डिवाइस पर स्क्रीनशॉट अवरुद्ध रहते हैं।';
 
   @override
-  String get estimateDisclaimer =>
-      'केवल अभ्यास अनुमान — आधिकारिक UKSSSC परीक्षा या परिणाम नहीं।';
+  String get estimateDisclaimer => 'केवल अभ्यास अनुमान — आधिकारिक UKSSSC परीक्षा या परिणाम नहीं।';
 
   @override
   String timeLeft(String time) {
@@ -240,8 +232,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get leaveExamTitle => 'टेस्ट छोड़ें?';
 
   @override
-  String get leaveExamBody =>
-      'टाइमर सर्वर पर चलता रहेगा। आप होम से फिर शुरू कर सकते हैं।';
+  String get leaveExamBody => 'टाइमर सर्वर पर चलता रहेगा। आप होम से फिर शुरू कर सकते हैं।';
 
   @override
   String get leave => 'छोड़ें';
@@ -260,8 +251,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get multiWindowWarning =>
-      'स्प्लिट-स्क्रीन पाई गई। टेस्ट के दौरान ऐप पूर्ण स्क्रीन में उपयोग करें।';
+  String get multiWindowWarning => 'स्प्लिट-स्क्रीन पाई गई। टेस्ट के दौरान ऐप पूर्ण स्क्रीन में उपयोग करें।';
 
   @override
   String get checkAnswer => 'उत्तर जाँचें';
@@ -310,15 +300,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reviewAnswers => 'उत्तरों की समीक्षा';
 
   @override
-  String get reviewNotReleased =>
-      'अंतिम उत्तर कुंजी जारी होने के बाद उत्तर समीक्षा उपलब्ध होगी।';
+  String get reviewNotReleased => 'अंतिम उत्तर कुंजी जारी होने के बाद उत्तर समीक्षा उपलब्ध होगी।';
 
   @override
   String get timeExpiredSubmitted => 'समय समाप्त — स्वतः जमा किया गया।';
 
   @override
-  String get policySubmitted =>
-      'टेस्ट की निष्ठा नीति के अंतर्गत स्वतः जमा। आप सहायता के माध्यम से अपील कर सकते हैं।';
+  String get policySubmitted => 'टेस्ट की निष्ठा नीति के अंतर्गत स्वतः जमा। आप सहायता के माध्यम से अपील कर सकते हैं।';
 
   @override
   String get yourAnswer => 'आपका उत्तर';
@@ -362,8 +350,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get reportEvidence => 'प्रमाण लिंक (वैकल्पिक, https)';
 
   @override
-  String get reportSent =>
-      'धन्यवाद। समीक्षक इसकी जाँच करेंगे; सामग्री स्वतः नहीं बदलती।';
+  String get reportSent => 'धन्यवाद। समीक्षक इसकी जाँच करेंगे; सामग्री स्वतः नहीं बदलती।';
 
   @override
   String get send => 'भेजें';
@@ -398,12 +385,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get repeatsNotice =>
-      'इस प्रश्नपत्र के कुछ प्रश्न पहले देखे जा चुके हैं: सत्यापित प्रश्न-संग्रह छोटा है।';
+  String get repeatsNotice => 'इस प्रश्नपत्र के कुछ प्रश्न पहले देखे जा चुके हैं: सत्यापित प्रश्न-संग्रह छोटा है।';
 
   @override
-  String get syntheticBanner =>
-      'कृत्रिम परीक्षण सामग्री — वास्तविक परीक्षा सामग्री नहीं';
+  String get syntheticBanner => 'कृत्रिम परीक्षण सामग्री — वास्तविक परीक्षा सामग्री नहीं';
 
   @override
   String get noNotes => 'आपकी परीक्षाओं के लिए अभी कोई प्रकाशित नोट नहीं।';
@@ -459,8 +444,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get allNotes => 'सभी नोट्स';
 
   @override
-  String get perfEmpty =>
-      'अभी कोई पूरा मॉक टेस्ट नहीं। अपनी प्रगति देखने के लिए एक मॉक टेस्ट पूरा करें।';
+  String get perfEmpty => 'अभी कोई पूरा मॉक टेस्ट नहीं। अपनी प्रगति देखने के लिए एक मॉक टेस्ट पूरा करें।';
 
   @override
   String get perfPracticeEmpty => 'अभी कोई अभ्यास सेट पूरा नहीं।';
@@ -526,8 +510,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get deleteAccount => 'खाता हटाएँ';
 
   @override
-  String get deleteConfirm =>
-      'इससे आपकी प्रोफ़ाइल, प्रयास और बुकमार्क स्थायी रूप से हट जाएँगे। जारी रखें?';
+  String get deleteConfirm => 'इससे आपकी प्रोफ़ाइल, प्रयास और बुकमार्क स्थायी रूप से हट जाएँगे। जारी रखें?';
 
   @override
   String get delete => 'हटाएँ';
@@ -554,6 +537,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get loading => 'लोड हो रहा है…';
 
   @override
-  String get secureScreenNote =>
-      'समर्थित डिवाइस पर टेस्ट के दौरान स्क्रीन कैप्चर अवरुद्ध है। यह हर कैप्चर तरीके को नहीं रोक सकता।';
+  String get secureScreenNote => 'समर्थित डिवाइस पर टेस्ट के दौरान स्क्रीन कैप्चर अवरुद्ध है। यह हर कैप्चर तरीके को नहीं रोक सकता।';
+
+  @override
+  String get continueWithGoogle => 'Google से जारी रखें';
+
+  @override
+  String get useEmailInstead => 'इसके बजाय ईमेल कोड से';
+
+  @override
+  String get googleHint => 'नए हैं? Google से साइन-इन करते ही आपका खाता बन जाएगा।';
+
+  @override
+  String get googleFailed => 'Google साइन-इन शुरू नहीं हो सका। कनेक्शन जाँचकर पुनः प्रयास करें।';
 }

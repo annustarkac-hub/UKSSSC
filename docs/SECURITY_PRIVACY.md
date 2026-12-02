@@ -36,7 +36,7 @@ can annotate and record appeals but cannot alter the events.
 
 ## Privacy
 
-- Collected: email (Auth), display name, optional district, preferred language, selected streams, attempts and
+- Collected: email and Google account name (Auth, when signing in with Google; profile photo is not stored in `profiles`), display name, optional district, preferred language, selected streams, attempts and
   responses, bookmarks, reports, integrity signals. **Not** collected: caste/category, phone, location, contacts,
   device identifiers.
 - Admin student search never returns email or phone.
