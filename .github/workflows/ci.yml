@@ -73,7 +73,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with: { channel: stable, flutter-version: '3.50.1' }
       - run: flutter pub get
-      - run: dart format --line-length 160 --set-exit-if-changed lib test
+      - name: Format check (generated l10n files excluded)
+        run: dart format --line-length 160 --set-exit-if-changed $(git ls-files 'lib/*.dart' 'test/*.dart' | grep -v 'lib/l10n/app_localizations')
       - run: flutter analyze
       - run: flutter test
       - name: Build release APK (debug-signed unless signing secrets are configured)

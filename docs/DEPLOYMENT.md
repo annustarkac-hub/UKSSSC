@@ -120,14 +120,21 @@ service-role token appears in `dist/`.
 | Exam interrupted by network loss | Nothing to do server-side: answers queue on the device and retry; the timer continues on the server; the student resumes from Home. If time ran out, the attempt was finalized with whatever reached the server. |
 | Suspected data exposure | Revoke affected sessions; rotate keys; snapshot audit logs; identify scope from `audit_logs` and Supabase logs; notify affected users per legal advice; record the incident. |
 
-## 8. Cost / quota record (fill in at launch)
+## 8. Cost / quota record
 
-| Item | Plan / limit checked on | Expected usage | Notes |
+Researched 2026-12-02 via web search (mostly third-party summaries; supabase.com was not reachable
+from the build environment). **Re-check on the official pricing pages on launch day.**
+
+| Item | Figure found | Source | Notes |
 |---|---|---|---|
-| Supabase DB size / egress / MAU / Edge invocations | | | |
-| Supabase backups / PITR | | | |
-| Static hosting bandwidth/builds | | | |
-| Email sending (SMTP) | | | |
-| SMS OTP (if enabled) | | | paid per message |
-| Domain | | | |
-| Google Play developer account | | | one-time fee |
+| Supabase Free: database | 500 MB per project | [Supabase docs](https://supabase.com/docs/pricing), [DEV summary](https://dev.to/mahdi_benrhouma_fe1c6005/supabase-free-tier-limits-in-2026-what-you-actually-get-and-when-you-will-hit-them-4mhe) | 2 active free projects |
+| Supabase Free: auth MAU | 50,000 | [Automation Atlas](https://automationatlas.io/answers/supabase-free-tier-limits-2026/) | |
+| Supabase Free: egress / storage | 5 GB egress, 1 GB file storage | [Activepieces](https://www.activepieces.com/blog/supabase-pricing-free-tier-limits-pro-costs-egress) | |
+| Supabase Free: pausing / backups | pauses after 7 days inactivity; no backups/PITR | [JetAdmin](https://www.jetadmin.io/blog/supabase-pricing-2026-guide-to-plans-limits-and-real-world-costs/) | **Not suitable for production with real users** — take your own `pg_dump` or use Pro |
+| Supabase Pro | US$25/month per org (8 GB disk, 250 GB bandwidth included) | same | recommended at launch (backups, no pausing) |
+| Edge Function invocations (Free) | not found | — | check the official page |
+| Google Play developer account | US$25 one-time (+ applicable taxes) | [Google Play Console Help](https://support.google.com/googleplay/android-developer/answer/6112435) | optional if distributing the APK directly |
+| Static hosting (admin) | not researched | — | Cloudflare Pages / Netlify free tiers are typically enough for an internal admin panel |
+| Email (SMTP) | provider-dependent | — | Supabase built-in sender is rate-limited; Google sign-in avoids most email traffic |
+| SMS OTP | not used | — | |
+| Domain | ~₹800–1,500/year typical | — | optional |
