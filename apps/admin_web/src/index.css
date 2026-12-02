@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light dark; }
+body { font-family: theme('fontFamily.sans'); }
+.markdown h1 { @apply text-xl font-semibold mt-3; }
+.markdown h2 { @apply text-lg font-semibold mt-3; }
+.markdown h3 { @apply font-semibold mt-2; }
+.markdown p { @apply my-2; }
+.markdown ul { @apply list-disc pl-6; }
+.markdown ol { @apply list-decimal pl-6; }
+.markdown blockquote { @apply border-l-4 border-slate-300 pl-3 italic; }
+.markdown code { @apply rounded bg-slate-100 px-1 dark:bg-slate-800; }
+.markdown table { @apply border-collapse; }
+.markdown td, .markdown th { @apply border border-slate-300 px-2; }

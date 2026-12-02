@@ -103,7 +103,7 @@ export function parseCsv(text: string): string[][] {
     row.push(field);
     out.push(row);
   }
-  return out.filter((r) => !(r.length === 1 && r[0].trim() === ''));
+  return out.filter((r) => !(r.length === 1 && (r[0] ?? '').trim() === ''));
 }
 
 // deno-lint-ignore no-control-regex -- intentionally matches control characters
@@ -121,7 +121,7 @@ export function parseQuestionCsv(text: string): ParseResult {
     return { rows: [], errors: [], headerErrors: [(e as Error).message] };
   }
   if (table.length === 0) return { rows: [], errors: [], headerErrors: ['EMPTY_FILE'] };
-  const header = table[0].map((h) => h.trim().toLowerCase());
+  const header = (table[0] ?? []).map((h) => h.trim().toLowerCase());
   const headerErrors: string[] = [];
   for (const c of REQUIRED_COLUMNS) if (!header.includes(c)) headerErrors.push(`MISSING_COLUMN:${c}`);
   for (const h of header) {
