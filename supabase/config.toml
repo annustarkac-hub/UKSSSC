@@ -1,0 +1,47 @@
+# Supabase CLI configuration for local development (`supabase start`).
+# Production settings (auth providers, redirect URLs, secrets) are configured
+# in the Supabase dashboard / with `supabase secrets set`; see docs/DEPLOYMENT.md.
+project_id = "uksssc-prep"
+
+[api]
+schemas = ["public", "graphql_public"]   # the `private` schema is intentionally NOT exposed
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+major_version = 16
+
+[db.seed]
+# Synthetic fixtures for LOCAL development only. Never enable for production.
+enabled = true
+sql_paths = ["./seed/synthetic_dev_fixtures.sql"]
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173"]
+enable_signup = true
+jwt_expiry = 3600
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+otp_length = 6
+otp_expiry = 600
+
+[auth.rate_limit]
+email_sent = 4
+
+[storage]
+file_size_limit = "25MiB"
+
+[functions.admin-import-questions]
+verify_jwt = true
+
+[functions.admin-manage-student]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
+
+[functions.expire-attempts]
+verify_jwt = true

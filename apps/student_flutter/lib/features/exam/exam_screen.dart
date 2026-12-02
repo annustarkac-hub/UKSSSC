@@ -168,7 +168,10 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
     final t = AppLocalizations.of(context);
     final s = _session;
     if (_loadError != null) {
-      return Scaffold(appBar: AppBar(), body: ErrorView(error: _loadError!, onRetry: _load));
+      return Scaffold(
+        appBar: AppBar(),
+        body: ErrorView(error: _loadError!, onRetry: _load),
+      );
     }
     if (s == null || s.questions.isEmpty) return const Scaffold(body: LoadingView());
     if (s.phase == SessionPhase.finished) return const Scaffold(body: LoadingView());

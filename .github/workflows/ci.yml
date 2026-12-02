@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    name: Database (migrations + RLS + exam engine)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply migrations to a fresh database and run the suite
+        env:
+          DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
+        run: scripts/test-db.sh
+
+  edge-functions:
+    name: Edge Functions (Deno)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with: { deno-version: v2.x }
+      - working-directory: supabase/functions
+        run: |
+          deno fmt --check
+          deno lint
+          deno check */index.ts
+          deno test --allow-env tests/
+
+  admin-web:
+    name: Admin web (lint, typecheck, test, build)
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: apps/admin_web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm, cache-dependency-path: apps/admin_web/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_ANON_KEY: ci-placeholder-public-key
+      - run: npm run check-bundle-secrets
+
+  flutter:
+    name: Flutter (analyze, test, build APK)
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: apps/student_flutter } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, flutter-version: '3.50.1' }
+      - run: flutter pub get
+      - run: dart format --line-length 160 --set-exit-if-changed lib test
+      - run: flutter analyze
+      - run: flutter test
+      - name: Build release APK (debug-signed unless signing secrets are configured)
+        run: |
+          echo '{"SUPABASE_URL":"https://example.supabase.co","SUPABASE_ANON_KEY":"ci-placeholder-public-key"}' > env/ci.json
+          flutter build apk --release --dart-define-from-file=env/ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk-ci-placeholder-config
+          path: apps/student_flutter/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
+
+  secrets-scan:
+    name: Secret scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
