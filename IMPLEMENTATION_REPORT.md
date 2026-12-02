@@ -12,7 +12,7 @@ Date: 2026-12-02 · Branch: `claude/new-session-yjwzy2`
 | 3 — Exam engine | Done. Weighted selection, unseen preference, pool-sufficiency errors, CSPRNG shuffling, server timer, autosave with sequence numbers, resume, idempotent submit, immutable snapshots, review release, pool health. |
 | 4 — Flutter student app | Done (code + tests). Auth, onboarding/consent, multi-stream, home, practice, CBT + palette, timer sync, FLAG_SECURE, lifecycle/multi-window signals, resume, results/review, reporting. |
 | 5 — Notes & analytics | Done. Markdown notes, bookmarks, SQLite offline cache with sync/retraction notices; analytics from finalized attempts only with sample-size flags; separate mock/practice. |
-| 6 — Hardening & release | Partly done. Threat model + tests, a11y tests, CI, runbooks, secret scanning. **Not done here:** APK build (Android SDK not installed — licence acceptance needed), physical-device tests, staging deploy, backup/restore drill (need a Supabase project). |
+| 6 — Hardening & release | Partly done. Threat model + tests, a11y tests, CI, runbooks, secret scanning, release APK build verified. **Not done here:** signed distributable build (no keystore supplied), physical-device tests, staging deploy, backup/restore drill (need a Supabase project). |
 
 ## Build / test commands and results
 
@@ -30,7 +30,7 @@ Details: `docs/TEST_REPORT.md`.
 | Deliverable | Location / status |
 |---|---|
 | Flutter source | `apps/student_flutter` |
-| Android release APK | **Not produced in this environment** (no Android SDK). CI job `flutter` builds `app-release.apk` (debug-signed with placeholder config) on GitHub runners; a distributable build needs `android/key.properties` and `env/prod.json`. AAB: `flutter build appbundle` once signing is configured. |
+| Android release APK | Built in this environment: `flutter build apk --release` succeeded (61.4 MB, app id `app.ukexamprep.student`, target SDK 36). It is **debug-signed and points to a placeholder backend**, so it is for build verification only, not distribution. A distributable build needs `android/key.properties` + `env/prod.json`; AAB via `flutter build appbundle`. CI also builds the APK. |
 | Admin source + production build | `apps/admin_web`; `npm run build` → `dist/` (verified) |
 | Migrations, RLS, indexes, Edge Functions | `supabase/migrations`, `supabase/functions` |
 | `.env.example` | root, `apps/admin_web/.env.example`, `apps/student_flutter/env/example.json` (names/placeholders only) |

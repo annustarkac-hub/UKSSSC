@@ -9,6 +9,7 @@ Run on 2026-12-02 in the build container (Linux x86_64). Commands are the same o
 | Edge Functions (Deno): CSV parser + import handler | `deno test --allow-env tests/` · `deno lint` · `deno fmt --check` · `deno check` | **8 / 8 passed**, lint/fmt/typecheck clean |
 | Admin web | `npm run lint` · `npm run typecheck` · `npm test` · `npm run build` · `npm run check-bundle-secrets` | **15 / 15 passed**, build OK, no secrets in bundle |
 | Flutter | `flutter analyze` · `flutter test` · `dart format --set-exit-if-changed` | **27 / 27 passed**, analyzer clean |
+| Android release APK | `flutter build apk --release --dart-define-from-file=<placeholder>` | **Built** (61.4 MB universal APK, `app.ukexamprep.student` 0.1.0+1, target SDK 36, **debug-signed**, placeholder backend URL — for testing only) |
 | **Total** | | **94 automated tests, 0 failures** |
 
 ## Coverage of the spec's required scenarios (docs/spec/TESTING_AND_ACCEPTANCE.md)
@@ -44,6 +45,5 @@ Run on 2026-12-02 in the build container (Linux x86_64). Commands are the same o
 |---|---|
 | Edge Functions against a live Supabase project | Not run: no project credentials were provided and the Supabase CLI binary could not be downloaded in this environment. Handlers are unit-tested with injected clients. |
 | Admin web / Flutter against a live backend (E2E 1–8 through the UIs) | Not run for the same reason. The underlying RPC flows are covered by the database tests. |
-| Android release APK build | **Blocked**: the Android SDK is not installed in this environment (installing it requires accepting the Android SDK licence terms). The CI workflow builds the APK on GitHub-hosted runners. |
 | Physical-device install, low-end device profiling | Requires hardware. |
 | Backup/restore drill, staging deploy smoke test | Requires a Supabase project. |
