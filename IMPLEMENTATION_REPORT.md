@@ -63,3 +63,17 @@ Details: `docs/TEST_REPORT.md`.
 4. Decide the open questions in `docs/DECISIONS.md` (integrity policy, PYQ rights, key-revision policy, privacy text).
 5. Generate the Android keystore, set the final `applicationId`, build APK/AAB, test on physical devices.
 6. Deploy the admin build to a static host with the recommended headers; record plan quotas.
+
+## Backend deployment status (2026-12-02)
+
+Supabase project `ozyacxbjiqtplpknklbx` (region ap-southeast-2, PostgreSQL 17), deployed via the Management API:
+
+| Item | Result (verified) |
+|---|---|
+| Migrations 0100–0900 | applied in order; recorded in `supabase_migrations.schema_migrations` (CLI-compatible) |
+| Schema checks | 25 public tables, all with RLS; 51 policies; 24 admin RPCs; private `source-documents` bucket; signup trigger |
+| Privilege checks (live, anon key) | `exam_streams`/`questions` → permission denied; `create_exam_attempt` → permission denied |
+| Edge Functions | `admin-import-questions`, `admin-manage-student`, `delete-account`, `expire-attempts` ACTIVE, `verify_jwt=true`; unauthenticated calls return 401 |
+| Secret | `ALLOWED_ORIGINS=http://localhost:5173` (add the hosted admin URL when known) |
+| Auth config | redirect URLs `app.ukexamprep.student://login-callback`, `http://localhost:5173`; email OTP length 6 |
+| Not done | Google provider (needs Google OAuth client ID/secret), first super admin (needs a signed-up user), synthetic seed intentionally **not** loaded, no content |

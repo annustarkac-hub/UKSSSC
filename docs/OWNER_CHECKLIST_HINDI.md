@@ -3,8 +3,8 @@
 जो काम कोड/दस्तावेज़ से हो सकते थे, वे हो चुके हैं। नीचे सिर्फ़ वे काम हैं जिनके लिए आपका खाता, पैसा, फ़ैसला या असली दस्तावेज़ चाहिए।
 
 ## A. खाते और सेटअप
-- [ ] Supabase प्रोजेक्ट बनाएँ (Mumbai region)। असली यूज़र्स के लिए Pro ($25/माह) लें — Free में backup नहीं है और 7 दिन बाद project रुक जाता है।
-- [ ] `npx supabase db push` और `npx supabase functions deploy ...` (docs/DEPLOYMENT.md §3)।
+- [x] Supabase प्रोजेक्ट बना (ref `ozyacxbjiqtplpknklbx`, region Sydney)। असली यूज़र्स से पहले Pro ($25/माह) पर विचार करें — Free में backup नहीं है और 7 दिन बिना उपयोग पर project रुक जाता है।
+- [x] Database migrations और 4 Edge Functions deploy हो गए (IMPLEMENTATION_REPORT.md देखें)।
 - [ ] Google Cloud में OAuth consent screen + "Web application" client बनाकर Supabase → Auth → Providers → Google में डालें; Redirect URLs जोड़ें।
 - [ ] पहला Super Admin: `scripts/bootstrap-super-admin.sql`।
 
