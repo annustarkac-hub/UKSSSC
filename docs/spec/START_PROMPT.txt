@@ -1,0 +1,20 @@
+You are the lead engineer for this UKSSSC preparation platform.
+
+First, extract and inspect the supplied ZIP. Read EVERY Markdown file in the package completely, especially README.md and CLAUDE_CODE_MASTER_PROMPT.md. Treat these files as the project specification.
+
+Then inspect the current workspace/repository and begin implementation by following the phases and requirements in the documentation. Do not stop after summarizing the files or creating a plan: start building the project, phase by phase. Before each phase, state the immediate tasks; after it, run the relevant tests, fix failures, and report what is complete and what remains.
+
+Non-negotiable:
+- Never invent UKSSSC syllabus details, official questions, PYQs, answer keys, explanations, sources or statistics.
+- Verify every recruitment's exam pattern against its own official notification.
+- Keep researched content in a draft queue until a human admin verifies and approves it.
+- Do not expose answer keys to students before result finalization.
+- Enforce security in the backend/database, not only in the UI.
+- Do not claim that Android anti-cheating controls are foolproof.
+- Use synthetic fixtures only for development and label them clearly; never present them as real exam content.
+- If credentials, source documents or decisions are missing, build the relevant safe workflow and record the blocker. Do not fabricate values.
+- Keep the app, admin panel and backend genuinely functional; no fake dashboard metrics or dead buttons.
+
+Follow the documented repository structure, roadmap, tests and final deliverables. Build and validate each phase before moving to the next. Keep documentation and IMPLEMENTATION_REPORT.md updated. The goal is a working, tested, deployable Android app + admin panel + backend, not just a UI mockup.
+
+Start now by extracting/reading the ZIP and auditing the workspace. Then implement Phase 0 and continue through the roadmap without waiting for me to restate the requirements.

@@ -1,0 +1,32 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+apps/student_flutter/android/key.properties
+service-account*.json
+supabase/.temp/
+supabase/.branches/
+
+# node
+node_modules/
+dist/
+coverage/
+*.log
+
+# flutter / dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+*.iml
+.idea/
+apps/student_flutter/android/local.properties
+apps/student_flutter/android/.gradle/
+apps/student_flutter/ios/Pods/
+
+# os
+.DS_Store
