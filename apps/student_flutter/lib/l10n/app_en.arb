@@ -1,0 +1,317 @@
+{
+ "@@locale": "en",
+ "appTitle": "UKSSSC Prep (unofficial)",
+ "unofficialNotice": "Independent practice app. Not affiliated with or endorsed by UKSSSC.",
+ "welcomeTitle": "Prepare with verified material",
+ "welcomeBody": "Mock tests and notes for the specific recruitment you are targeting. Content is shown only after source verification.",
+ "getStarted": "Get started",
+ "emailLabel": "Email address",
+ "sendCode": "Send sign-in code",
+ "codeLabel": "6-digit code from email",
+ "verify": "Verify and continue",
+ "codeSent": "If the address is valid, a code has been sent.",
+ "signInFailed": "Sign-in failed. Check the code and try again.",
+ "consentText": "I have read the privacy notice. Only my name, optional district, stream choices and test activity are stored.",
+ "privacyNotice": "Privacy notice",
+ "signOut": "Sign out",
+ "retry": "Retry",
+ "cancel": "Cancel",
+ "save": "Save",
+ "close": "Close",
+ "errorGeneric": "Something went wrong.",
+ "networkError": "No connection. Check your internet and retry.",
+ "navHome": "Home",
+ "navPractice": "Practice",
+ "navNotes": "Notes",
+ "navPerformance": "Performance",
+ "navProfile": "Profile",
+ "selectStreams": "Choose your target exams",
+ "searchStreams": "Search recruitment or post",
+ "noStreams": "No published exam streams yet. Streams appear after their official notification is verified.",
+ "patternVerified": "Pattern verified from notification",
+ "patternAwaiting": "Pattern awaiting verification",
+ "notificationRef": "Notification: {ref}",
+ "@notificationRef": {
+  "placeholders": {
+   "ref": {
+    "type": "String"
+   }
+  }
+ },
+ "notSpecified": "not specified",
+ "noStreamSelected": "Select at least one exam to begin.",
+ "startMock": "Start mock test",
+ "quickPractice": "Quick practice",
+ "continueAttempt": "Continue your test",
+ "recentResults": "Recent results",
+ "noResultsYet": "No finished tests yet.",
+ "noVerifiedContent": "No verified content available for this exam yet.",
+ "insufficientPool": "Not enough verified questions to build a full paper yet.",
+ "sectionShortfall": "{section}: {available} of {required} needed",
+ "@sectionShortfall": {
+  "placeholders": {
+   "section": {
+    "type": "String"
+   },
+   "available": {
+    "type": "int"
+   },
+   "required": {
+    "type": "int"
+   }
+  }
+ },
+ "activeAttemptExists": "You already have a mock test in progress.",
+ "mockInstructionsTitle": "Before you start",
+ "mockInstructions": "The timer is controlled by the server and keeps running if you leave the app. Answers save automatically. Leaving the app during the test is recorded. Screenshots are blocked on supported devices.",
+ "estimateDisclaimer": "Practice estimate only — not an official UKSSSC exam or result.",
+ "timeLeft": "Time left {time}",
+ "@timeLeft": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "untimed": "Untimed",
+ "saved": "All answers saved",
+ "saving": "Saving…",
+ "offlinePending": "{count} answers waiting for connection",
+ "@offlinePending": {
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "saveFailed": "An answer could not be saved",
+ "questionOf": "Question {n} of {total}",
+ "@questionOf": {
+  "placeholders": {
+   "n": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "previous": "Previous",
+ "saveNext": "Save & next",
+ "clearResponse": "Clear",
+ "markForReview": "Mark for review",
+ "unmarkReview": "Unmark",
+ "submit": "Submit",
+ "palette": "Question palette",
+ "stateNotVisited": "Not visited",
+ "stateNotAnswered": "Not answered",
+ "stateAnswered": "Answered",
+ "stateMarked": "Marked for review",
+ "stateAnsweredMarked": "Answered & marked",
+ "submitConfirmTitle": "Submit test?",
+ "submitSummary": "Answered {answered} · Unanswered {unanswered} · Marked {marked}",
+ "@submitSummary": {
+  "placeholders": {
+   "answered": {
+    "type": "int"
+   },
+   "unanswered": {
+    "type": "int"
+   },
+   "marked": {
+    "type": "int"
+   }
+  }
+ },
+ "unsavedWarning": "{count} answers are not saved yet. Submitting now scores only what the server has received.",
+ "@unsavedWarning": {
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "submitting": "Submitting…",
+ "leaveExamTitle": "Leave the test?",
+ "leaveExamBody": "The timer keeps running on the server. You can resume from Home.",
+ "leave": "Leave",
+ "stay": "Stay",
+ "integrityWarning": "You left the test screen ({count}). This is recorded.",
+ "@integrityWarning": {
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "integrityWarningLimit": "You left the test screen ({count} of {limit}). At {limit} the test is submitted automatically.",
+ "@integrityWarningLimit": {
+  "placeholders": {
+   "count": {
+    "type": "int"
+   },
+   "limit": {
+    "type": "int"
+   }
+  }
+ },
+ "multiWindowWarning": "Split-screen detected. Please use the app in full screen during the test.",
+ "checkAnswer": "Check answer",
+ "correctAnswerIs": "Correct answer: {option}",
+ "@correctAnswerIs": {
+  "placeholders": {
+   "option": {
+    "type": "String"
+   }
+  }
+ },
+ "youAreCorrect": "Correct",
+ "youAreWrong": "Incorrect",
+ "explanation": "Explanation",
+ "resultTitle": "Result",
+ "score": "Score {score} / {max}",
+ "@score": {
+  "placeholders": {
+   "score": {
+    "type": "String"
+   },
+   "max": {
+    "type": "String"
+   }
+  }
+ },
+ "correctCount": "Correct",
+ "wrongCount": "Wrong",
+ "unansweredCount": "Unanswered",
+ "negativeMarks": "Negative marks",
+ "sectionBreakdown": "Section breakdown",
+ "topicBreakdown": "Topic breakdown",
+ "reviewAnswers": "Review answers",
+ "reviewNotReleased": "Answer review will be available after the administrator releases the final key.",
+ "timeExpiredSubmitted": "Time ended — submitted automatically.",
+ "policySubmitted": "Submitted automatically under the test's integrity policy. You may appeal through support.",
+ "yourAnswer": "Your answer",
+ "notAnswered": "Not answered",
+ "source": "Source: {source}",
+ "@source": {
+  "placeholders": {
+   "source": {
+    "type": "String"
+   }
+  }
+ },
+ "reportQuestion": "Report a problem",
+ "reportCategory": "What is wrong?",
+ "reportWrongAnswer": "Answer seems wrong",
+ "reportAmbiguous": "Ambiguous wording",
+ "reportSourceMismatch": "Source mismatch",
+ "reportOutdated": "Outdated fact",
+ "reportTypo": "Typo",
+ "reportOther": "Other",
+ "reportComment": "Details (optional)",
+ "reportEvidence": "Evidence link (optional, https)",
+ "reportSent": "Thank you. A reviewer will check it; live content is not changed automatically.",
+ "send": "Send",
+ "practiceSetup": "Set up practice",
+ "section": "Section",
+ "allSections": "All sections",
+ "topic": "Topic",
+ "allTopics": "All topics",
+ "numberOfQuestions": "Number of questions",
+ "pyqOnly": "Previous-year questions only (verified)",
+ "startPractice": "Start practice",
+ "practicePoolSmall": "Only {served} verified questions matched (you asked for {requested}).",
+ "@practicePoolSmall": {
+  "placeholders": {
+   "served": {
+    "type": "int"
+   },
+   "requested": {
+    "type": "int"
+   }
+  }
+ },
+ "repeatsNotice": "Some questions in this paper were seen before: the verified pool is small.",
+ "syntheticBanner": "SYNTHETIC TEST CONTENT — not real exam material",
+ "noNotes": "No published notes for your exams yet.",
+ "bookmark": "Bookmark",
+ "removeBookmark": "Remove bookmark",
+ "saveOffline": "Save for offline",
+ "removeOffline": "Remove offline copy",
+ "offlineCopy": "Offline copy",
+ "lastSynced": "Last synced {time}",
+ "@lastSynced": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "neverSynced": "Not synced yet",
+ "syncNow": "Sync offline notes",
+ "noteRetracted": "“{title}” was retracted: {reason}",
+ "@noteRetracted": {
+  "placeholders": {
+   "title": {
+    "type": "String"
+   },
+   "reason": {
+    "type": "String"
+   }
+  }
+ },
+ "noteUnavailable": "“{title}” is no longer available.",
+ "@noteUnavailable": {
+  "placeholders": {
+   "title": {
+    "type": "String"
+   }
+  }
+ },
+ "noteMeta": "Version {version} · reviewed {date}",
+ "@noteMeta": {
+  "placeholders": {
+   "version": {
+    "type": "int"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "offlineNotes": "Offline notes",
+ "bookmarked": "Bookmarked",
+ "allNotes": "All notes",
+ "perfEmpty": "No finished mock tests yet. Complete a mock test to see your trend here.",
+ "perfPracticeEmpty": "No finished practice sets yet.",
+ "mockTests": "Mock tests",
+ "practiceSets": "Practice",
+ "attempts": "Attempts",
+ "accuracy": "Accuracy",
+ "notApplicable": "N/A",
+ "avgTime": "Avg. time per answered question",
+ "timeCaveat": "Includes time the app was in the background.",
+ "scoreTrend": "Score trend (last 10)",
+ "lowSample": "few questions — not conclusive",
+ "topicAccuracy": "Topic accuracy",
+ "history": "Attempt history",
+ "profileTitle": "Your profile",
+ "displayName": "Name",
+ "district": "District (optional)",
+ "language": "Preferred language",
+ "myExams": "My exams",
+ "editExams": "Change exams",
+ "exportData": "Export my data",
+ "exportReady": "Your data export (JSON):",
+ "deleteAccount": "Delete account",
+ "deleteConfirm": "This permanently deletes your profile, attempts and bookmarks. Continue?",
+ "delete": "Delete",
+ "profileSaved": "Profile saved",
+ "configError": "App is not configured",
+ "practiceMode": "Practice",
+ "mockMode": "Mock test",
+ "viewResult": "View result",
+ "inProgress": "In progress",
+ "loading": "Loading…",
+ "secureScreenNote": "Screen capture is blocked during tests on supported devices. This cannot stop every capture method."
+}

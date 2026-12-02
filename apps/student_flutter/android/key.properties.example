@@ -1,0 +1,5 @@
+# Copy to android/key.properties (gitignored) and fill in. Never commit the keystore.
+storePassword=
+keyPassword=
+keyAlias=upload
+storeFile=/absolute/path/to/upload-keystore.jks
