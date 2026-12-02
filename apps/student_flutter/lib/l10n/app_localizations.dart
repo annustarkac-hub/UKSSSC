@@ -137,13 +137,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendCode.
   ///
   /// In en, this message translates to:
-  /// **'Send sign-in code'**
+  /// **'Email me a sign-in link'**
   String get sendCode;
 
   /// No description provided for @codeLabel.
   ///
   /// In en, this message translates to:
-  /// **'6-digit code from email'**
+  /// **'Code from email (only if the email shows one)'**
   String get codeLabel;
 
   /// No description provided for @verify.
@@ -155,7 +155,7 @@ abstract class AppLocalizations {
   /// No description provided for @codeSent.
   ///
   /// In en, this message translates to:
-  /// **'If the address is valid, a code has been sent.'**
+  /// **'Check your email on this phone and tap the sign-in link. The app will open and sign you in. (If the email has a code instead, enter it below.)'**
   String get codeSent;
 
   /// No description provided for @signInFailed.

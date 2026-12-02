@@ -30,16 +30,17 @@ class AppLocalizationsHi extends AppLocalizations {
   String get emailLabel => 'ईमेल पता';
 
   @override
-  String get sendCode => 'साइन-इन कोड भेजें';
+  String get sendCode => 'ईमेल पर साइन-इन लिंक भेजें';
 
   @override
-  String get codeLabel => 'ईमेल से प्राप्त 6 अंकों का कोड';
+  String get codeLabel => 'ईमेल वाला कोड (केवल यदि ईमेल में दिखे)';
 
   @override
   String get verify => 'सत्यापित करें और आगे बढ़ें';
 
   @override
-  String get codeSent => 'यदि पता सही है, तो कोड भेज दिया गया है।';
+  String get codeSent =>
+      'इसी फ़ोन पर अपना ईमेल खोलें और साइन-इन लिंक पर टैप करें। ऐप खुलकर अपने-आप लॉगिन हो जाएगा। (यदि ईमेल में कोड हो, तो नीचे डालें।)';
 
   @override
   String get signInFailed => 'साइन-इन विफल। कोड जाँचकर पुनः प्रयास करें।';

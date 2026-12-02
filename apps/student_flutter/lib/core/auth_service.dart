@@ -50,7 +50,10 @@ class SupabaseAuthService implements AuthService {
   @override
   Future<void> sendEmailCode(String email) async {
     try {
-      await _c.auth.signInWithOtp(email: email.trim(), shouldCreateUser: true);
+      // The email contains a sign-in link; it returns to the app via the deep link
+      // (PKCE, so it must be opened on this phone). A 6-digit code is also accepted
+      // when the project's email template includes {{ .Token }} (custom SMTP).
+      await _c.auth.signInWithOtp(email: email.trim(), shouldCreateUser: true, emailRedirectTo: kAuthRedirectUrl);
     } on AuthException catch (e) {
       throw ApiFailure('AUTH_ERROR', e.message);
     }

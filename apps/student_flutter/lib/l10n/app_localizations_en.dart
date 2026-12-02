@@ -30,16 +30,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailLabel => 'Email address';
 
   @override
-  String get sendCode => 'Send sign-in code';
+  String get sendCode => 'Email me a sign-in link';
 
   @override
-  String get codeLabel => '6-digit code from email';
+  String get codeLabel => 'Code from email (only if the email shows one)';
 
   @override
   String get verify => 'Verify and continue';
 
   @override
-  String get codeSent => 'If the address is valid, a code has been sent.';
+  String get codeSent =>
+      'Check your email on this phone and tap the sign-in link. The app will open and sign you in. (If the email has a code instead, enter it below.)';
 
   @override
   String get signInFailed => 'Sign-in failed. Check the code and try again.';
