@@ -244,6 +244,14 @@ class _ExamScreenState extends ConsumerState<ExamScreen> with WidgetsBindingObse
                         ),
                     ],
                   ),
+                  if (q.contentType == 'AI_PRACTICE')
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Chip(avatar: const Icon(Icons.auto_awesome, size: 16), label: Text(t.aiPracticeLabel), visualDensity: VisualDensity.compact),
+                      ),
+                    ),
                   const SizedBox(height: 12),
                   Text(q.text.resolve(_lang), style: Theme.of(context).textTheme.bodyLarge),
                   const SizedBox(height: 16),

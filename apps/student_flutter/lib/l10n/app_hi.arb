@@ -168,5 +168,6 @@
  "continueWithGoogle": "Google से जारी रखें",
  "useEmailInstead": "इसके बजाय ईमेल कोड से",
  "googleHint": "नए हैं? Google से साइन-इन करते ही आपका खाता बन जाएगा।",
- "googleFailed": "Google साइन-इन शुरू नहीं हो सका। कनेक्शन जाँचकर पुनः प्रयास करें।"
+ "googleFailed": "Google साइन-इन शुरू नहीं हो सका। कनेक्शन जाँचकर पुनः प्रयास करें।",
+ "aiPracticeLabel": "AI अभ्यास प्रश्न (आधिकारिक प्रश्न नहीं)"
 }

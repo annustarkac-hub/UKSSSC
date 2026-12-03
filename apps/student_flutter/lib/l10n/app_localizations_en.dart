@@ -570,4 +570,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get googleFailed =>
       'Google sign-in could not be started. Check your connection and try again.';
+
+  @override
+  String get aiPracticeLabel =>
+      'AI practice question (not an official question)';
 }

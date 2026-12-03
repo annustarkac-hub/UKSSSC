@@ -317,5 +317,7 @@
  "continueWithGoogle": "Continue with Google",
  "useEmailInstead": "Use email code instead",
  "googleHint": "New here? Signing in with Google creates your account.",
- "googleFailed": "Google sign-in could not be started. Check your connection and try again."
+ "googleFailed": "Google sign-in could not be started. Check your connection and try again.",
+ "aiPracticeLabel": "AI practice question (not an official question)",
+ "@aiPracticeLabel": {"description": "Chip shown on AI-generated practice questions"}
 }

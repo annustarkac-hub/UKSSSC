@@ -3,7 +3,8 @@
   "specifiers": {
     "jsr:@std/assert@1.0.13": "1.0.13",
     "jsr:@std/internal@^1.0.6": "1.0.14",
-    "npm:@supabase/supabase-js@2.49.4": "2.49.4"
+    "npm:@supabase/supabase-js@2.49.4": "2.49.4",
+    "npm:unpdf@2.2.3": "2.2.3"
   },
   "jsr": {
     "@std/assert@1.0.13": {
@@ -88,6 +89,9 @@
     "undici-types@7.10.0": {
       "integrity": "sha512-t5Fy/nfn+14LuOc2KNYg75vZqClpAiqscVvMygNnlsHBFpSXdJaYtXMcdNLpl/Qvc3P2cB3s6lOV51nqsFq4ag=="
     },
+    "unpdf@2.2.3": {
+      "integrity": "sha512-fDdQW4Wh+fYow4W0/Cid+Hh4ql1hw3RxhpwXCVHrDzwOpcptqww5QejjssClz7l/srO1S8ObdYswXQbtg+bjbg=="
+    },
     "webidl-conversions@3.0.1": {
       "integrity": "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ=="
     },
@@ -105,7 +109,8 @@
   "workspace": {
     "dependencies": [
       "jsr:@std/assert@1.0.13",
-      "npm:@supabase/supabase-js@2.49.4"
+      "npm:@supabase/supabase-js@2.49.4",
+      "npm:unpdf@2.2.3"
     ]
   }
 }

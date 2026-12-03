@@ -1111,6 +1111,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Google sign-in could not be started. Check your connection and try again.'**
   String get googleFailed;
+
+  /// Chip shown on AI-generated practice questions
+  ///
+  /// In en, this message translates to:
+  /// **'AI practice question (not an official question)'**
+  String get aiPracticeLabel;
 }
 
 class _AppLocalizationsDelegate

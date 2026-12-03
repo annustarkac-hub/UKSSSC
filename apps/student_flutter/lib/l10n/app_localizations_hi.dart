@@ -571,4 +571,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get googleFailed =>
       'Google साइन-इन शुरू नहीं हो सका। कनेक्शन जाँचकर पुनः प्रयास करें।';
+
+  @override
+  String get aiPracticeLabel => 'AI अभ्यास प्रश्न (आधिकारिक प्रश्न नहीं)';
 }

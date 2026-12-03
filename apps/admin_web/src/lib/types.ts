@@ -2,7 +2,7 @@ import type { Localized } from './i18n';
 
 export type StreamStatus = 'DRAFT' | 'REVIEW' | 'PUBLISHED' | 'ARCHIVED';
 export type QuestionStatus = 'DRAFT' | 'IN_REVIEW' | 'APPROVED' | 'REJECTED' | 'RETIRED';
-export type ContentType = 'ORIGINAL_PRACTICE' | 'OFFICIAL_PYQ' | 'TEXTBOOK_DERIVED' | 'CURRENT_AFFAIRS';
+export type ContentType = 'ORIGINAL_PRACTICE' | 'OFFICIAL_PYQ' | 'TEXTBOOK_DERIVED' | 'CURRENT_AFFAIRS' | 'AI_PRACTICE';
 export type KeyStatus = 'PROVISIONAL' | 'FINAL' | 'REVISED_FINAL';
 
 export const SOURCE_TYPES = [
@@ -10,7 +10,7 @@ export const SOURCE_TYPES = [
   'OFFICIAL_ANSWER_KEY', 'GOVERNMENT_PORTAL', 'GAZETTE', 'TEXTBOOK', 'PIB_RELEASE', 'ORIGINAL_AUTHORED', 'OTHER_PRIMARY',
 ] as const;
 export const RIGHTS = ['UNKNOWN', 'LINK_ONLY', 'REPRODUCTION_PERMITTED', 'OWN_WORK', 'PUBLIC_DOMAIN'] as const;
-export const CONTENT_TYPES: ContentType[] = ['ORIGINAL_PRACTICE', 'OFFICIAL_PYQ', 'TEXTBOOK_DERIVED', 'CURRENT_AFFAIRS'];
+export const CONTENT_TYPES: ContentType[] = ['ORIGINAL_PRACTICE', 'OFFICIAL_PYQ', 'TEXTBOOK_DERIVED', 'CURRENT_AFFAIRS', 'AI_PRACTICE'];
 
 export interface Source {
   id: string; source_type: string; title: string; publisher: string; url: string | null;
