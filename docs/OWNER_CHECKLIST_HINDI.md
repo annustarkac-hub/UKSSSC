@@ -29,3 +29,12 @@
 - [ ] पुराने पेपर (PYQ) पूरे छापने का अधिकार
 - [ ] answer key बदलने पर पुराने रिज़ल्ट का क्या हो
 - [ ] ऐप का अंतिम नाम/ID (`app.ukexamprep.student`)
+
+## G. AI ऑटोमेशन (human-less मोड)
+- [x] AI keys सिर्फ़ Supabase secrets में डाली गईं (app/repo में नहीं)।
+- [x] हर 10 मिनट cron: AI सवाल बनाता है, दो अलग AI मॉडल जाँचते हैं, दोनों सहमत हों तो ही प्रकाशित।
+- [x] छात्र ऐप में ऐसे सवालों पर "AI अभ्यास प्रश्न" का निशान।
+- [x] 3 छात्र किसी AI सवाल को रिपोर्ट करें तो वह अपने-आप हट जाता है।
+- [ ] **जो API keys chat में भेजी थीं, उन्हें हर provider की साइट पर बदलें (rotate)** और नई keys Supabase Dashboard → Edge Functions → Secrets में डालें।
+- [ ] कभी-कभी कुछ सवाल खुद देख लें (Admin → Questions → content type AI_PRACTICE)।
+- नियम: docs/AI_CONTENT_POLICY.md
