@@ -76,15 +76,27 @@ export type Fetcher = (input: string, init: RequestInit) => Promise<Response>;
 export async function chat(
   list: Provider[],
   messages: { role: 'system' | 'user'; content: string }[],
-  opts: { maxTokens?: number; temperature?: number; timeoutMs?: number; excludeFamily?: string; fetcher?: Fetcher } =
-    {},
+  opts: {
+    maxTokens?: number;
+    temperature?: number;
+    timeoutMs?: number;
+    /** absolute epoch ms; no attempt runs past it (keeps runs inside the platform time limit) */
+    deadline?: number;
+    excludeFamily?: string;
+    fetcher?: Fetcher;
+  } = {},
 ): Promise<ChatResult> {
   const attempts: string[] = [];
   const doFetch = opts.fetcher ?? fetch;
   for (const p of list) {
     if (opts.excludeFamily && p.family === opts.excludeFamily) continue;
+    const left = opts.deadline ? opts.deadline - Date.now() : Infinity;
+    if (left < 3_000) {
+      attempts.push(`${p.name}/${p.model}: deadline`);
+      break;
+    }
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 60_000);
+    const timer = setTimeout(() => ctl.abort(), Math.min(opts.timeoutMs ?? 60_000, left));
     try {
       const res = await doFetch(`${p.baseUrl}/chat/completions`, {
         method: 'POST',
