@@ -1,4 +1,4 @@
-import { assert, assertEquals } from '@std/assert';
+import { assert, assertEquals, assertRejects } from '@std/assert';
 import {
   checkQuestion,
   norm,
@@ -233,4 +233,24 @@ Deno.test('import refuses non-official URLs (SSRF guard)', async () => {
   );
   await Promise.all(work);
   assert(String((jobs.at(-1) as { error: string }).error).startsWith('URL_NOT_OFFICIAL'));
+});
+
+Deno.test('chat: retries the list after HTTP 429 when a deadline leaves room', async () => {
+  let n = 0;
+  const fetcher = () => {
+    n++;
+    return Promise.resolve(
+      n === 1
+        ? new Response('rate', { status: 429 })
+        : new Response(JSON.stringify({ choices: [{ message: { content: '{"ok":1}' } }] }), { status: 200 }),
+    );
+  };
+  const list = providers({ get: (k: string) => (k === 'GROQ_API_KEY' ? 'x' : undefined) }, 'verifier', 0)
+    .filter((p) => p.model === 'openai/gpt-oss-120b');
+  const r = await chat(list, [{ role: 'user', content: 'hi' }], { fetcher, deadline: Date.now() + 20_000 });
+  assertEquals(r.text, '{"ok":1}');
+  assertEquals(n, 2);
+  // without a deadline there is no retry
+  n = 0;
+  await assertRejects(() => chat(list, [{ role: 'user', content: 'hi' }], { fetcher }));
 });

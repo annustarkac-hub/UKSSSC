@@ -88,50 +88,60 @@ export async function chat(
 ): Promise<ChatResult> {
   const attempts: string[] = [];
   const doFetch = opts.fetcher ?? fetch;
-  for (const p of list) {
-    if (opts.excludeFamily && p.family === opts.excludeFamily) continue;
-    const left = opts.deadline ? opts.deadline - Date.now() : Infinity;
-    if (left < 3_000) {
-      attempts.push(`${p.name}/${p.model}: deadline`);
-      break;
+  // When every provider was rate-limited (HTTP 429), wait briefly and try the list again
+  // (up to 3 rounds, only while a deadline leaves room).
+  for (let round = 0; round < 3; round++) {
+    if (round > 0) {
+      if (!opts.deadline || !attempts.at(-1)?.endsWith('HTTP 429')) break;
+      const wait = 2_000 * round + Math.floor(Math.random() * 2_000);
+      if (opts.deadline - Date.now() < wait + 5_000) break;
+      await new Promise((r) => setTimeout(r, wait));
     }
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), Math.min(opts.timeoutMs ?? 60_000, left));
-    try {
-      const res = await doFetch(`${p.baseUrl}/chat/completions`, {
-        method: 'POST',
-        signal: ctl.signal,
-        headers: {
-          'content-type': 'application/json',
-          authorization: `Bearer ${p.key}`,
-          'user-agent': 'ukexamprep-ai-pipeline/1.0',
-        },
-        body: JSON.stringify({
-          model: p.model,
-          messages,
-          temperature: opts.temperature ?? 0.4,
-          max_tokens: opts.maxTokens ?? 4000,
-          // Groq: keep reasoning short (it counts against max_tokens) and force a JSON object reply.
-          ...(p.name === 'groq' ? { response_format: { type: 'json_object' } } : {}),
-          ...(p.name === 'groq' && p.model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
-        }),
-      });
-      if (!res.ok) {
-        attempts.push(`${p.name}/${p.model}: HTTP ${res.status}`);
-        await res.body?.cancel();
-        continue;
+    for (const p of list) {
+      if (opts.excludeFamily && p.family === opts.excludeFamily) continue;
+      const left = opts.deadline ? opts.deadline - Date.now() : Infinity;
+      if (left < 3_000) {
+        attempts.push(`${p.name}/${p.model}: deadline`);
+        break;
       }
-      const body = await res.json();
-      const text: string = body?.choices?.[0]?.message?.content ?? '';
-      if (!text.trim()) {
-        attempts.push(`${p.name}/${p.model}: empty`);
-        continue;
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), Math.min(opts.timeoutMs ?? 60_000, left));
+      try {
+        const res = await doFetch(`${p.baseUrl}/chat/completions`, {
+          method: 'POST',
+          signal: ctl.signal,
+          headers: {
+            'content-type': 'application/json',
+            authorization: `Bearer ${p.key}`,
+            'user-agent': 'ukexamprep-ai-pipeline/1.0',
+          },
+          body: JSON.stringify({
+            model: p.model,
+            messages,
+            temperature: opts.temperature ?? 0.4,
+            max_tokens: opts.maxTokens ?? 4000,
+            // Groq: keep reasoning short (it counts against max_tokens) and force a JSON object reply.
+            ...(p.name === 'groq' ? { response_format: { type: 'json_object' } } : {}),
+            ...(p.name === 'groq' && p.model.startsWith('openai/gpt-oss') ? { reasoning_effort: 'low' } : {}),
+          }),
+        });
+        if (!res.ok) {
+          attempts.push(`${p.name}/${p.model}: HTTP ${res.status}`);
+          await res.body?.cancel();
+          continue;
+        }
+        const body = await res.json();
+        const text: string = body?.choices?.[0]?.message?.content ?? '';
+        if (!text.trim()) {
+          attempts.push(`${p.name}/${p.model}: empty`);
+          continue;
+        }
+        return { text, provider: p.name, model: p.model, family: p.family };
+      } catch (e) {
+        attempts.push(`${p.name}/${p.model}: ${(e as Error).name}`);
+      } finally {
+        clearTimeout(timer);
       }
-      return { text, provider: p.name, model: p.model, family: p.family };
-    } catch (e) {
-      attempts.push(`${p.name}/${p.model}: ${(e as Error).name}`);
-    } finally {
-      clearTimeout(timer);
     }
   }
   throw new LlmUnavailable(attempts);

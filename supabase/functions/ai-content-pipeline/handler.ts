@@ -173,6 +173,7 @@ export async function runGenerate(deps: Deps, job: Job, opts: { streamId?: strin
     // all in parallel; a question is published only if every one of them agrees with the key.
     // verification must end ~115s after the run started (platform limit is ~150s)
     const verifyDeadline = Date.now() + Math.max(20_000, 115_000 - (deps.now() - started));
+    let unavailableNoted = false;
     const families = [...new Set(vers.map((p) => p.family))].filter((f) => f !== gen.family).slice(0, 2);
     const verdicts = await Promise.all(candidates.map(async (q, i) => {
       if (families.length < 2) {
@@ -197,7 +198,11 @@ export async function runGenerate(deps: Deps, job: Job, opts: { streamId?: strin
           } catch {
             return { ver, verdict: { ok: false, reason: 'verifier_no_json' } as ReturnType<typeof verifierAgrees> };
           }
-        } catch {
+        } catch (err) {
+          if (err instanceof LlmUnavailable && !unavailableNoted) {
+            unavailableNoted = true;
+            job.note(`verifier ${fam}: ${err.attempts.slice(-3).join('; ')}`.slice(0, 300));
+          }
           return {
             ver: null,
             verdict: { ok: false, reason: 'verifier_unavailable' } as ReturnType<typeof verifierAgrees>,
