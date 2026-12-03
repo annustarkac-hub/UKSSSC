@@ -9,6 +9,7 @@ const NAV: { to: string; label: string; cap: Capability }[] = [
   { to: '/sources', label: 'Source Registry', cap: 'readContent' },
   { to: '/questions', label: 'Question Bank', cap: 'readContent' },
   { to: '/pyq', label: 'PYQ Library', cap: 'readContent' },
+  { to: '/ai', label: 'AI Automation', cap: 'editContent' },
   { to: '/import', label: 'Bulk Import', cap: 'editContent' },
   { to: '/research', label: 'Research Drafts', cap: 'readContent' },
   { to: '/notes', label: 'Short Notes', cap: 'readContent' },

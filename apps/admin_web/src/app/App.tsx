@@ -21,6 +21,7 @@ import { ReportsPage } from '../features/reports/ReportsPage';
 import { AttemptsPage } from '../features/attempts/AttemptsPage';
 import { AuditPage } from '../features/audit/AuditPage';
 import { SettingsPage } from '../features/settings/SettingsPage';
+import { AiPage } from '../features/ai/AiPage';
 
 export const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 15_000, refetchOnWindowFocus: false } },
@@ -51,6 +52,7 @@ export function AppRoutes() {
         <Route path="questions" element={<RequireCap cap="readContent"><QuestionsPage /></RequireCap>} />
         <Route path="questions/:id" element={<RequireCap cap="readContent"><QuestionEditorPage /></RequireCap>} />
         <Route path="pyq" element={<RequireCap cap="readContent"><PyqPage /></RequireCap>} />
+        <Route path="ai" element={<RequireCap cap="editContent"><AiPage /></RequireCap>} />
         <Route path="import" element={<RequireCap cap="editContent"><ImportPage /></RequireCap>} />
         <Route path="research" element={<RequireCap cap="readContent"><ResearchPage /></RequireCap>} />
         <Route path="notes" element={<RequireCap cap="readContent"><NotesPage /></RequireCap>} />
