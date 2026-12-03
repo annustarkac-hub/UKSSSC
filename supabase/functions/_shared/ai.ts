@@ -13,7 +13,8 @@ export interface GeneratedQuestion {
 }
 
 const DEVANAGARI = /[ऀ-ॿ]/;
-const BANNED_OPTIONS = /(all of the above|none of the above|both a and b|उपरोक्त सभी|इनमें से कोई नहीं|उपर्युक्त सभी)/i;
+const BANNED_OPTIONS =
+  /(all of the above|none of the above|both a and b|उपरोक्त सभी|इनमें से कोई नहीं|उपर्युक्त सभी|^\s*(कोई नहीं|दोनों|both|none|neither)\b)/i;
 
 export const norm = (s: string) =>
   s.normalize('NFC').toLowerCase().replace(/[\s ]+/g, ' ').replace(/[“”"'`’‘]/g, '').trim();
